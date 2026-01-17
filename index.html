@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Question 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffeef4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+
+    img {
+      width: 180px;
+      margin-bottom: 20px;
+    }
+
+    #question {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn.yes {
+      background-color: #ff6fa5;
+      color: white;
+    }
+
+    .btn.no {
+      background-color: #ddd;
+    }
+
+    .btn.love {
+      background-color: #ff4081;
+      color: white;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .message-box {
+      font-size: 26px;
+      color: #ff4081;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <img id="gif" alt="cute gif">
+    <div id="question"></div>
+    <div class="btn-container" id="btnContainer"></div>
+  </div>
+
+<script>
+  let noCount = 0;
+  let yesBtnSize = 18;
+
+  const gifs = [
+    "https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif",
+    "https://media.tenor.com/4j3Y3_0z0XIAAAAj/cat-sad.gif",
+    "https://media.tenor.com/YxJxqzvZ0Q8AAAAj/crying-cat.gif",
+    "https://media.tenor.com/6I5K0Wn9zSAAAAAj/cat-please.gif",
+    "https://media.tenor.com/HLpT9V9p0XAAAAAj/cat-beg.gif",
+    "https://media.tenor.com/3r0m9d1P6EAAAAAj/cat-love.gif"
+  ];
+
+  const gif = document.getElementById("gif");
+  const question = document.getElementById("question");
+  const btnContainer = document.getElementById("btnContainer");
+
+  function initButtons() {
+    btnContainer.innerHTML = "";
+
+    const yesBtn = document.createElement("button");
+    yesBtn.textContent = "รักมากก 💕";
+    yesBtn.className = "btn yes";
+    yesBtn.style.fontSize = yesBtnSize + "px";
+
+    const noBtn = document.createElement("button");
+    noBtn.textContent = "ม่ายรัก 💔";
+    noBtn.className = "btn no";
+
+    yesBtn.onclick = () => yesClick(yesBtn);
+    noBtn.onclick = () => noClick(yesBtn, noBtn);
+
+    btnContainer.appendChild(yesBtn);
+    btnContainer.appendChild(noBtn);
+  }
+
+  function resetPage() {
+    noCount = 0;
+    yesBtnSize = 18;
+    question.textContent = "หมุเด้งรักเค้าม้ายย? 💖";
+    gif.src = gifs[0];
+    initButtons();
+  }
+
+  function yesClick() {
+    gif.src = "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif";
+    question.textContent = "เย่ เค้าก็รักหมุเด้งนะ 💗";
+    btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+    document.getElementById("homeBtn").onclick = resetPage;
+  }
+
+  function noClick(yesBtn, noBtn) {
+    yesBtnSize += 10;
+    yesBtn.style.fontSize = yesBtnSize + "px";
+    noCount++;
+
+    gif.src = gifs[Math.min(noCount, gifs.length - 1)];
+
+    if (noCount >= 5) {
+      noBtn.remove();
+      yesBtn.textContent = "Love ❤️";
+      yesBtn.classList.add("love");
+      yesBtn.onclick = () => {
+        gif.src = "https://media1.tenor.com/m/qR1sGRNmfqsAAAAC/besito-catlove.gif";
+        question.innerHTML = `<div class="message-box">เดะๆตอบช้านะ มาจุ้บดิ 💞</div>`;
+        btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+        document.getElementById("homeBtn").onclick = resetPage;
+      };
+    }
+  }
+
+  resetPage();
+</script>
+
+</body>
+</html>
